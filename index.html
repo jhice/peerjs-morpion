@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Morpion</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Morpion</h1>
+
+      <section id="menu" class="screen">
+        <button data-mode="cpu">Contre l'ordinateur</button>
+        <button data-mode="local">À deux sur cet écran</button>
+        <button data-mode="online">En ligne : créer une partie</button>
+      </section>
+
+      <section id="lobby" class="screen" hidden>
+        <p id="lobby-text"></p>
+        <div id="invite" class="invite" hidden>
+          <input id="invite-link" type="text" readonly aria-label="Lien d'invitation" />
+          <button id="copy-link">Copier</button>
+        </div>
+        <button id="lobby-cancel" class="secondary">Retour au menu</button>
+      </section>
+
+      <section id="game" class="screen" hidden>
+        <p id="status" role="status" aria-live="polite"></p>
+        <div id="board" class="board"></div>
+        <p id="score" class="score"></p>
+        <div class="actions">
+          <button id="restart" hidden>Rejouer</button>
+          <button id="quit" class="secondary">Menu</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
